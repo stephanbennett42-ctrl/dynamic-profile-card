@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Profile Card</title>
+    <style>
+        /* Basic styling for the profile card layout */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+
+        #profileCard {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 280px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        #profileImage {
+            border-radius: 50%;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        #profileName {
+            margin: 10px 0 5px 0;
+            color: #333;
+        }
+
+        #profileRole {
+            margin: 0 0 10px 0;
+            font-weight: bold;
+            color: #666;
+        }
+
+        #profileBio {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 8px 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Task 2: Active Status CSS Class */
+        #profileCard.active-status {
+            background-color: #e6f7ff;
+            border-color: #1890ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="profileCard">
+        <img id="profileImage" src="https://placehold.co/100x100" alt="Profile Picture">
+        <h2 id="profileName">John Doe</h2>
+        <p id="profileRole">Software Developer</p>
+        <p id="profileBio">Passionate about coding and learning new technologies.</p>
+        
+        <button id="updateNameBtn">Update Name</button>
+        <button id="updateRoleBtn">Update Role</button>
+        <button id="toggleStatusBtn">Toggle Active Status</button>
+        <button id="changeImageBtn">Change Image</button>
+    </div>
+
+    <script>
+        // DOM Elements Selection
+        const profileCard = document.getElementById('profileCard');
+        const profileImage = document.getElementById('profileImage');
+        const profileName = document.getElementById('profileName');
+        const profileRole = document.getElementById('profileRole');
+        
+        const updateNameBtn = document.getElementById('updateNameBtn');
+        const updateRoleBtn = document.getElementById('updateRoleBtn');
+        const toggleStatusBtn = document.getElementById('toggleStatusBtn');
+        const changeImageBtn = document.getElementById('changeImageBtn');
+
+        // Task 1: Update Name
+        updateNameBtn.addEventListener('click', () => {
+            const newName = prompt("Enter a new name:", profileName.textContent);
+            // Check if user clicked cancel or left it empty
+            if (newName !== null && newName.trim() !== "") {
+                profileName.textContent = newName.trim();
+            }
+        });
+
+        // Task 1: Update Role
+        updateRoleBtn.addEventListener('click', () => {
+            const newRole = prompt("Enter a new role:", profileRole.textContent);
+            if (newRole !== null && newRole.trim() !== "") {
+                profileRole.textContent = newRole.trim();
+            }
+        });
+
+        // Task 2: Toggle Active Status
+        toggleStatusBtn.addEventListener('click', () => {
+            profileCard.classList.toggle('active-status');
+        });
+
+        // Task 3: Change Profile Image (Bonus)
+        changeImageBtn.addEventListener('click', () => {
+            const newImgUrl = prompt("Enter a new image URL:", profileImage.src);
+            if (newImgUrl !== null && newImgUrl.trim() !== "") {
+                profileImage.src = newImgUrl.trim();
+            }
+        });
+    </script>
+</body>
+</html>
